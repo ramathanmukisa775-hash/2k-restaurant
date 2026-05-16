@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>2K Restaurant — Authentic Ugandan Cuisine, Kampala</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --red:     #c0392b;
+      --red-dk:  #96281b;
+      --orange:  #e67e22;
+      --yellow:  #f1c40f;
+      --green:   #27ae60;
+      --cream:   #fdf6ec;
+      --warm:    #f9efe0;
+      --brown:   #5d3a1a;
+      --brown-lt:#8b5e3c;
+      --text:    #2c1a0e;
+      --muted:   #7a5c44;
+      --white:   #ffffff;
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--cream);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 18px 48px;
+      background: rgba(253,246,236,0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 2px solid var(--red);
+      animation: fadeDown 0.8s ease both;
+    }
+    .nav-logo {
+      display: flex; align-items: center; gap: 10px; text-decoration: none;
+    }
+    .nav-logo-badge {
+      width: 44px; height: 44px; background: var(--red);
+      border-radius: 50%; display: flex; align-items: center; justify-content: center;
+      font-family: 'Playfair Display', serif; font-size: 1.1rem; font-weight: 700;
+      color: var(--white); letter-spacing: -0.02em;
+    }
+    .nav-logo-text {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem; font-weight: 700; color: var(--brown);
+    }
+    .nav-links { display: flex; gap: 32px; list-style: none; }
+    .nav-links a {
+      font-size: 0.82rem; font-weight: 500; color: var(--muted);
+      text-decoration: none; transition: color 0.2s; letter-spacing: 0.04em;
+    }
+    .nav-links a:hover { color: var(--red); }
+    .nav-cta {
+      background: var(--red); color: var(--white);
+      font-size: 0.8rem; font-weight: 500; letter-spacing: 0.06em;
+      padding: 10px 24px; border: none; border-radius: 4px;
+      cursor: pointer; transition: background 0.2s; text-decoration: none;
+    }
+    .nav-cta:hover { background: var(--red-dk); }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      background: var(--brown);
+      display: grid; grid-template-columns: 1fr 1fr;
+      position: relative; overflow: hidden;
+      padding-top: 80px;
+    }
+    .hero-left {
+      display: flex; flex-direction: column; justify-content: center;
+      padding: 80px 60px 80px 80px; position: relative; z-index: 2;
+    }
+    .hero-flag {
+      display: flex; gap: 4px; margin-bottom: 32px;
+      animation: fadeUp 0.8s 0.2s ease both;
+    }
+    .flag-stripe { width: 28px; height: 10px; border-radius: 2px; }
+    .flag-black  { background: #000; }
+    .flag-yellow { background: var(--yellow); }
+    .flag-red    { background: var(--red); }
+    .flag-label {
+      font-size: 0.7rem; font-weight: 500; letter-spacing: 0.15em;
+      text-transform: uppercase; color: rgba(255,255,255,0.5);
+      margin-left: 8px; align-self: center;
+    }
+    .hero-tag {
+      font-size: 0.72rem; font-weight: 500; letter-spacing: 0.2em;
+      text-transform: uppercase; color: var(--orange);
+      margin-bottom: 20px; animation: fadeUp 0.8s 0.3s ease both;
+    }
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.8rem, 5vw, 4.4rem);
+      font-weight: 700; line-height: 1.1;
+      color: var(--white); margin-bottom: 24px;
+      animation: fadeUp 0.8s 0.4s ease both;
+    }
+    .hero-title span { color: var(--yellow); font-style: italic; }
+    .hero-desc {
+      font-size: 0.9rem; line-height: 1.8; color: rgba(255,255,255,0.7);
+      font-weight: 300; max-width: 420px; margin-bottom: 44px;
+      animation: fadeUp 0.8s 0.5s ease both;
+    }
+    .hero-actions {
+      display: flex; gap: 16px; flex-wrap: wrap;
+      animation: fadeUp 0.8s 0.6s ease both;
+    }
+    .btn-hero {
+      padding: 15px 36px; border-radius: 4px; font-size: 0.82rem;
+      font-weight: 500; letter-spacing: 0.06em; cursor: pointer;
+      text-decoration: none; display: inline-block; transition: all 0.25s;
+    }
+    .btn-hero-primary { background: var(--red); color: var(--white); border: 2px solid var(--red); }
+    .btn-hero-primary:hover { background: var(--red-dk); border-color: var(--red-dk); }
+    .btn-hero-outline { background: transparent; color: var(--white); border: 2px solid rgba(255,255,255,0.35); }
+    .btn-hero-outline:hover { border-color: var(--white); }
+    .hero-pills {
+      display: flex; gap: 12px; margin-top: 52px; flex-wrap: wrap;
+      animation: fadeUp 0.8s 0.7s ease both;
+    }
+    .hero-pill {
+      padding: 7px 16px; border-radius: 20px;
+      border: 1px solid rgba(255,255,255,0.18);
+      font-size: 0.72rem; color: rgba(255,255,255,0.6);
+    }
+    .hero-right {
+      position: relative; display: flex; align-items: center; justify-content: center;
+    }
+    .hero-visual {
+      width: 100%; height: 100%; position: relative; overflow: hidden;
+    }
+    .hero-visual-bg {
+      position: absolute; inset: 0;
+      background: linear-gradient(135deg, #3d1f0a 0%, #6b2d0f 50%, #8b4513 100%);
+    }
+    .hero-plates {
+      position: absolute; inset: 0;
+      display: flex; align-items: center; justify-content: center;
+      flex-direction: column; gap: 24px; padding: 100px 40px 60px;
+    }
+    .dish-card {
+      background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 12px; padding: 20px 24px;
+      display: flex; align-items: center; gap: 16px;
+      animation: fadeLeft 0.8s ease both; width: 100%; max-width: 320px;
+    }
+    .dish-card:nth-child(2) { animation-delay: 0.15s; align-self: flex-end; }
+    .dish-card:nth-child(3) { animation-delay: 0.3s; }
+    .dish-emoji { font-size: 2.2rem; }
+    .dish-info { }
+    .dish-name { font-family: 'Playfair Display', serif; font-size: 1rem; color: var(--white); }
+    .dish-desc { font-size: 0.72rem; color: rgba(255,255,255,0.5); margin-top: 3px; }
+    .dish-price { font-size: 0.78rem; font-weight: 500; color: var(--yellow); margin-top: 4px; }
+    .hero-badge {
+      position: absolute; bottom: 40px; right: 40px;
+      background: var(--red); border-radius: 50%;
+      width: 100px; height: 100px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      box-shadow: 0 8px 32px rgba(192,57,43,0.4);
+      animation: fadeUp 0.8s 0.8s ease both;
+    }
+    .hero-badge-num {
+      font-family: 'Playfair Display', serif; font-size: 1.6rem;
+      font-weight: 700; color: var(--white); line-height: 1;
+    }
+    .hero-badge-text { font-size: 0.58rem; color: rgba(255,255,255,0.8); letter-spacing: 0.05em; text-align: center; }
+
+    /* ── BAND ── */
+    .band {
+      background: var(--red); padding: 18px 0; overflow: hidden;
+    }
+    .band-track {
+      display: flex; gap: 0; white-space: nowrap;
+      animation: marquee 18s linear infinite;
+    }
+    .band-item {
+      font-size: 0.72rem; font-weight: 500; letter-spacing: 0.15em;
+      text-transform: uppercase; color: rgba(255,255,255,0.85);
+      padding: 0 36px;
+    }
+    .band-dot { color: var(--yellow); }
+
+    /* ── ABOUT ── */
+    .about {
+      padding: 100px 80px; display: grid;
+      grid-template-columns: 1fr 1fr; gap: 80px; align-items: center;
+    }
+    .about-img {
+      position: relative; border-radius: 12px; overflow: hidden;
+      height: 480px; background: var(--warm);
+    }
+    .about-img-inner {
+      position: absolute; inset: 0;
+      background: linear-gradient(135deg, #8b4513 0%, #c0392b 60%, #e67e22 100%);
+      display: flex; align-items: center; justify-content: center;
+      flex-direction: column; gap: 16px;
+    }
+    .about-img-icon { font-size: 5rem; }
+    .about-img-caption {
+      font-family: 'Playfair Display', serif; font-style: italic;
+      font-size: 1.1rem; color: rgba(255,255,255,0.85); text-align: center;
+      padding: 0 32px;
+    }
+    .about-stats {
+      position: absolute; bottom: 24px; left: 24px; right: 24px;
+      display: flex; gap: 12px;
+    }
+    .astat {
+      flex: 1; background: rgba(255,255,255,0.15);
+      backdrop-filter: blur(8px); border-radius: 8px;
+      padding: 14px 12px; text-align: center;
+    }
+    .astat-num {
+      font-family: 'Playfair Display', serif; font-size: 1.5rem;
+      font-weight: 700; color: var(--white);
+    }
+    .astat-label { font-size: 0.62rem; color: rgba(255,255,255,0.7); letter-spacing: 0.08em; }
+    .section-eyebrow {
+      font-size: 0.68rem; font-weight: 500; letter-spacing: 0.2em;
+      text-transform: uppercase; color: var(--red); margin-bottom: 14px;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 3vw, 2.8rem);
+      font-weight: 700; line-height: 1.2;
+      color: var(--brown); margin-bottom: 24px;
+    }
+    .section-title em { font-style: italic; color: var(--red); }
+    .section-body {
+      font-size: 0.88rem; line-height: 1.85; color: var(--muted);
+      font-weight: 300; margin-bottom: 16px;
+    }
+    .about-list { list-style: none; margin-top: 24px; display: flex; flex-direction: column; gap: 12px; }
+    .about-list li {
+      display: flex; align-items: center; gap: 12px;
+      font-size: 0.85rem; color: var(--brown); font-weight: 400;
+    }
+    .about-list .chk {
+      width: 22px; height: 22px; background: var(--green);
+      border-radius: 50%; display: flex; align-items: center;
+      justify-content: center; color: white; font-size: 0.7rem; flex-shrink: 0;
+    }
+
+    /* ── MENU ── */
+    .menu-section { background: var(--warm); padding: 100px 80px; }
+    .menu-header { text-align: center; margin-bottom: 60px; }
+    .menu-tabs {
+      display: flex; justify-content: center; gap: 8px;
+      flex-wrap: wrap; margin-bottom: 52px;
+    }
+    .tab-btn {
+      padding: 9px 22px; border-radius: 20px; font-size: 0.8rem;
+      font-weight: 500; cursor: pointer; border: 2px solid transparent;
+      transition: all 0.2s; background: var(--white); color: var(--muted);
+    }
+    .tab-btn.active, .tab-btn:hover {
+      background: var(--red); color: var(--white); border-color: var(--red);
+    }
+    .menu-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;
+    }
+    .menu-card {
+      background: var(--white); border-radius: 12px; overflow: hidden;
+      box-shadow: 0 2px 16px rgba(93,58,26,0.06);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .menu-card:hover { transform: translateY(-6px); box-shadow: 0 12px 32px rgba(93,58,26,0.12); }
+    .menu-card-img {
+      height: 160px; display: flex; align-items: center; justify-content: center;
+      font-size: 4rem; position: relative;
+    }
+    .menu-card-body { padding: 20px 22px 24px; }
+    .menu-card-name {
+      font-family: 'Playfair Display', serif; font-size: 1.05rem;
+      font-weight: 700; color: var(--brown); margin-bottom: 8px;
+    }
+    .menu-card-desc {
+      font-size: 0.78rem; line-height: 1.65; color: var(--muted);
+      font-weight: 300; margin-bottom: 16px;
+    }
+    .menu-card-footer {
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .menu-price { font-size: 0.95rem; font-weight: 500; color: var(--red); }
+    .menu-badge {
+      font-size: 0.62rem; font-weight: 500; letter-spacing: 0.1em;
+      text-transform: uppercase; padding: 4px 10px; border-radius: 10px;
+    }
+    .badge-pop { background: #fef9e7; color: #b7950b; }
+    .badge-veg { background: #eafaf1; color: #1e8449; }
+    .badge-new { background: #fef5e4; color: #d35400; }
+
+    /* ── REVIEWS ── */
+    .reviews-section { padding: 100px 80px; }
+    .reviews-header { text-align: center; margin-bottom: 16px; }
+    .rating-display {
+      display: flex; align-items: center; justify-content: center; gap: 12px;
+      margin-bottom: 52px;
+    }
+    .rating-num {
+      font-family: 'Playfair Display', serif; font-size: 3.5rem;
+      font-weight: 700; color: var(--brown);
+    }
+    .rating-stars { font-size: 1.6rem; letter-spacing: 2px; }
+    .rating-count { font-size: 0.78rem; color: var(--muted); }
+    .reviews-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .review-card {
+      background: var(--warm); border-radius: 12px; padding: 28px 28px 24px;
+      border: 1px solid rgba(93,58,26,0.08);
+      transition: box-shadow 0.3s;
+    }
+    .review-card:hover { box-shadow: 0 8px 24px rgba(93,58,26,0.1); }
+    .review-stars { font-size: 0.9rem; letter-spacing: 2px; margin-bottom: 14px; }
+    .review-text {
+      font-family: 'Playfair Display', serif; font-style: italic;
+      font-size: 0.95rem; line-height: 1.65; color: var(--brown);
+      margin-bottom: 20px;
+    }
+    .review-author { display: flex; align-items: center; gap: 12px; }
+    .review-avatar {
+      width: 38px; height: 38px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.85rem; font-weight: 700; color: white;
+      flex-shrink: 0;
+    }
+    .review-name { font-size: 0.82rem; font-weight: 500; color: var(--brown); }
+    .review-platform { font-size: 0.68rem; color: var(--muted); }
+
+    /* ── GALLERY ── */
+    .gallery-section { background: var(--brown); padding: 80px; }
+    .gallery-header { text-align: center; margin-bottom: 48px; }
+    .gallery-header .section-title { color: var(--white); }
+    .gallery-header .section-eyebrow { color: var(--yellow); }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      grid-template-rows: 200px 200px;
+      gap: 12px;
+    }
+    .gallery-item {
+      border-radius: 10px; overflow: hidden;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 3.5rem; transition: transform 0.3s;
+    }
+    .gallery-item:hover { transform: scale(1.03); }
+    .gallery-item:nth-child(1) { grid-column: 1 / 3; background: linear-gradient(135deg,#c0392b,#e74c3c); }
+    .gallery-item:nth-child(2) { background: linear-gradient(135deg,#8b4513,#c0392b); }
+    .gallery-item:nth-child(3) { background: linear-gradient(135deg,#27ae60,#1e8449); }
+    .gallery-item:nth-child(4) { background: linear-gradient(135deg,#e67e22,#d35400); }
+    .gallery-item:nth-child(5) { background: linear-gradient(135deg,#f39c12,#e67e22); }
+    .gallery-item:nth-child(6) { grid-column: 3 / 5; background: linear-gradient(135deg,#5d3a1a,#8b4513); }
+
+    /* ── INFO ── */
+    .info-section {
+      padding: 100px 80px;
+      display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 48px;
+    }
+    .info-card {
+      background: var(--warm); border-radius: 12px; padding: 36px 32px;
+      border-top: 4px solid var(--red);
+    }
+    .info-icon { font-size: 2rem; margin-bottom: 18px; }
+    .info-title {
+      font-family: 'Playfair Display', serif; font-size: 1.2rem;
+      font-weight: 700; color: var(--brown); margin-bottom: 16px;
+    }
+    .info-body { font-size: 0.82rem; line-height: 1.8; color: var(--muted); font-weight: 300; }
+    .info-body strong { color: var(--brown); font-weight: 500; }
+
+    /* ── CTA ── */
+    .cta-section {
+      background: var(--red); padding: 80px; text-align: center;
+    }
+    .cta-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 4vw, 3rem); font-weight: 700;
+      color: var(--white); margin-bottom: 16px;
+    }
+    .cta-sub { font-size: 0.9rem; color: rgba(255,255,255,0.8); margin-bottom: 36px; font-weight: 300; }
+    .cta-actions { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; }
+    .cta-btn {
+      padding: 15px 36px; border-radius: 4px; font-size: 0.85rem; font-weight: 500;
+      cursor: pointer; text-decoration: none; display: inline-block; transition: all 0.25s;
+    }
+    .cta-btn-white { background: var(--white); color: var(--red); border: 2px solid var(--white); }
+    .cta-btn-white:hover { background: var(--cream); }
+    .cta-btn-outline { background: transparent; color: var(--white); border: 2px solid rgba(255,255,255,0.5); }
+    .cta-btn-outline:hover { border-color: var(--white); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--brown); color: rgba(255,255,255,0.7);
+      padding: 60px 80px 32px;
+      display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 60px;
+    }
+    .footer-logo-wrap { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; }
+    .footer-logo-badge {
+      width: 40px; height: 40px; background: var(--red);
+      border-radius: 50%; display: flex; align-items: center; justify-content: center;
+      font-family: 'Playfair Display', serif; font-size: 1rem; font-weight: 700; color: white;
+    }
+    .footer-logo-text {
+      font-family: 'Playfair Display', serif; font-size: 1.1rem; color: white; font-weight: 700;
+    }
+    .footer-tagline { font-size: 0.78rem; line-height: 1.7; font-weight: 300; max-width: 260px; }
+    .footer-heading { font-size: 0.68rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--orange); margin-bottom: 16px; }
+    .footer-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .footer-list li { font-size: 0.8rem; font-weight: 300; }
+    .footer-bottom {
+      grid-column: 1 / -1; border-top: 1px solid rgba(255,255,255,0.1);
+      padding-top: 24px; display: flex; justify-content: space-between;
+      font-size: 0.72rem; color: rgba(255,255,255,0.4);
+    }
+    .uganda-flag-inline { display: inline-flex; gap: 3px; vertical-align: middle; margin-right: 4px; }
+    .uf { width: 14px; height: 6px; border-radius: 1px; }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeDown { from { opacity:0; transform:translateY(-12px); } to { opacity:1; transform:none; } }
+    @keyframes fadeUp   { from { opacity:0; transform:translateY(20px);  } to { opacity:1; transform:none; } }
+    @keyframes fadeLeft { from { opacity:0; transform:translateX(20px);  } to { opacity:1; transform:none; } }
+    @keyframes marquee  { from { transform:translateX(0); } to { transform:translateX(-50%); } }
+
+    .reveal { opacity:0; transform:translateY(24px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .reveal.visible { opacity:1; transform:none; }
+    .rd1 { transition-delay:0.08s; } .rd2 { transition-delay:0.16s; } .rd3 { transition-delay:0.24s; }
+
+    @media(max-width:900px){
+      nav { padding:16px 24px; }
+      .nav-links { display:none; }
+      .hero { grid-template-columns:1fr; }
+      .hero-right { display:none; }
+      .hero-left { padding:60px 28px; }
+      .about, .menu-section, .reviews-section, .info-section { padding:60px 24px; }
+      .about { grid-template-columns:1fr; }
+      .menu-grid, .reviews-grid, .info-section { grid-template-columns:1fr; }
+      .gallery-section { padding:60px 24px; }
+      .gallery-grid { grid-template-columns:1fr 1fr; grid-template-rows:auto; }
+      .gallery-item:nth-child(1), .gallery-item:nth-child(6) { grid-column:auto; }
+      .cta-section { padding:60px 24px; }
+      footer { grid-template-columns:1fr; padding:48px 24px 24px; gap:32px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">
+    <div class="nav-logo-badge">2K</div>
+    <span class="nav-logo-text">2K Restaurant</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#visit">Visit Us</a></li>
+  </ul>
+  <a href="tel:+256702831480" class="nav-cta">📞 Call Now</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-flag">
+      <div class="flag-stripe flag-black"></div>
+      <div class="flag-stripe flag-yellow"></div>
+      <div class="flag-stripe flag-red"></div>
+      <span class="flag-label">Kampala, Uganda</span>
+    </div>
+    <p class="hero-tag">Authentic Ugandan Cuisine Since 2009</p>
+    <h1 class="hero-title">Taste the <span>Heart</span> of Uganda</h1>
+    <p class="hero-desc">
+      Fresh, locally sourced ingredients. Generous portions. Warm hospitality.
+      2K Restaurant has been Kampala's beloved home of traditional Ugandan cooking — right in the heart of the city.
+    </p>
+    <div class="hero-actions">
+      <a href="#menu" class="btn-hero btn-hero-primary">View Our Menu</a>
+      <a href="#visit" class="btn-hero btn-hero-outline">Find Us</a>
+    </div>
+    <div class="hero-pills">
+      <span class="hero-pill">🍌 Matoke</span>
+      <span class="hero-pill">🍖 Luwombo</span>
+      <span class="hero-pill">🐟 Tilapia</span>
+      <span class="hero-pill">🥘 Posho & Beans</span>
+      <span class="hero-pill">🥩 Nyama Choma</span>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-visual">
+      <div class="hero-visual-bg"></div>
+      <div class="hero-plates">
+        <div class="dish-card">
+          <div class="dish-emoji">🍖</div>
+          <div class="dish-info">
+            <div class="dish-name">Goat's Luwombo</div>
+            <div class="dish-desc">Slow-steamed in banana leaves</div>
+            <div class="dish-price">UGX 25,000</div>
+          </div>
+        </div>
+        <div class="dish-card">
+          <div class="dish-emoji">🐟</div>
+          <div class="dish-info">
+            <div class="dish-name">Grilled Nile Tilapia</div>
+            <div class="dish-desc">Fresh from Lake Victoria</div>
+            <div class="dish-price">UGX 22,000</div>
+          </div>
+        </div>
+        <div class="dish-card">
+          <div class="dish-emoji">🍌</div>
+          <div class="dish-info">
+            <div class="dish-name">Beef Matoke</div>
+            <div class="dish-desc">Tender beef with steamed plantain</div>
+            <div class="dish-price">UGX 18,000</div>
+          </div>
+        </div>
+      </div>
+      <div class="hero-badge">
+        <div class="hero-badge-num">4.4★</div>
+        <div class="hero-badge-text">TripAdvisor<br>Rated</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BAND -->
+<div class="band">
+  <div class="band-track">
+    <span class="band-item">Authentic Ugandan Food</span><span class="band-dot"> ✦ </span>
+    <span class="band-item">Dine In &amp; Takeaway</span><span class="band-dot"> ✦ </span>
+    <span class="band-item">Open 7 AM – 8 PM Daily</span><span class="band-dot"> ✦ </span>
+    <span class="band-item">Huge Portions, Great Prices</span><span class="band-dot"> ✦ </span>
+    <span class="band-item">Near Kampala CBD</span><span class="band-dot"> ✦ </span>
+    <span class="band-item">Ample Parking</span><span class="band-dot"> ✦ </span>
+    <span class="band-item">Authentic Ugandan Food</span><span class="band-dot"> ✦ </span>
+    <span class="band-item">Dine In &amp; Takeaway</span><span class="band-dot"> ✦ </span>
+    <span class="band-item">Open 7 AM – 8 PM Daily</span><span class="band-dot"> ✦ </span>
+    <span class="band-item">Huge Portions, Great Prices</span><span class="band-dot"> ✦ </span>
+    <span class="band-item">Near Kampala CBD</span><span class="band-dot"> ✦ </span>
+    <span class="band-item">Ample Parking</span><span class="band-dot"> ✦ </span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-img reveal">
+    <div class="about-img-inner">
+      <div class="about-img-icon">🍽️</div>
+      <div class="about-img-caption">"Where every meal tells a Ugandan story"</div>
+    </div>
+    <div class="about-stats">
+      <div class="astat">
+        <div class="astat-num">15+</div>
+        <div class="astat-label">Years Serving</div>
+      </div>
+      <div class="astat">
+        <div class="astat-num">200+</div>
+        <div class="astat-label">Happy Guests/Day</div>
+      </div>
+      <div class="astat">
+        <div class="astat-num">4.4★</div>
+        <div class="astat-label">TripAdvisor</div>
+      </div>
+    </div>
+  </div>
+  <div>
+    <p class="section-eyebrow reveal">Our Story</p>
+    <h2 class="section-title reveal">Kampala's Favourite<br><em>Local Kitchen</em></h2>
+    <p class="section-body reveal">
+      Since 2009, 2K Restaurant has been a beloved gathering place for Kampala locals and visitors seeking an authentic taste of Uganda. Located on Nankulabye Road — just five minutes from the city centre — we've built our reputation one generous plate at a time.
+    </p>
+    <p class="section-body reveal">
+      We believe great food starts with great ingredients. Every dish is prepared fresh daily using locally sourced produce, meats, and spices that celebrate the rich culinary heritage of Uganda and East Africa.
+    </p>
+    <ul class="about-list">
+      <li class="reveal rd1"><span class="chk">✓</span> Freshly prepared traditional Ugandan dishes every day</li>
+      <li class="reveal rd2"><span class="chk">✓</span> Generous portions at honest, affordable prices</li>
+      <li class="reveal rd3"><span class="chk">✓</span> Warm, welcoming service — locals and tourists alike</li>
+      <li class="reveal"><span class="chk">✓</span> Ample parking, easy to reach from the CBD</li>
+    </ul>
+  </div>
+</section>
+
+<!-- MENU -->
+<section class="menu-section" id="menu">
+  <div class="menu-header">
+    <p class="section-eyebrow reveal">What We Serve</p>
+    <h2 class="section-title reveal">A Taste of <em>Uganda</em> on Every Plate</h2>
+  </div>
+  <div class="menu-tabs">
+    <button class="tab-btn active">All Dishes</button>
+    <button class="tab-btn">Mains</button>
+    <button class="tab-btn">Grills</button>
+    <button class="tab-btn">Sides</button>
+    <button class="tab-btn">Drinks</button>
+  </div>
+  <div class="menu-grid">
+    <div class="menu-card reveal rd1">
+      <div class="menu-card-img" style="background:linear-gradient(135deg,#8b4513,#c0392b)">🍖</div>
+      <div class="menu-card-body">
+        <div class="menu-card-name">Goat's Luwombo</div>
+        <p class="menu-card-desc">Tender goat stewed with groundnut sauce, steamed to perfection inside banana leaves — a true Ugandan classic.</p>
+        <div class="menu-card-footer">
+          <span class="menu-price">UGX 25,000</span>
+          <span class="menu-badge badge-pop">⭐ Popular</span>
+        </div>
+      </div>
+    </div>
+    <div class="menu-card reveal rd2">
+      <div class="menu-card-img" style="background:linear-gradient(135deg,#556b2f,#27ae60)">🍌</div>
+      <div class="menu-card-body">
+        <div class="menu-card-name">Beef Matoke</div>
+        <p class="menu-card-desc">Slow-cooked beef in a rich tomato and onion sauce, served alongside perfectly steamed green plantains.</p>
+        <div class="menu-card-footer">
+          <span class="menu-price">UGX 18,000</span>
+          <span class="menu-badge badge-pop">⭐ Popular</span>
+        </div>
+      </div>
+    </div>
+    <div class="menu-card reveal rd3">
+      <div class="menu-card-img" style="background:linear-gradient(135deg,#1a6b8a,#2e86c1)">🐟</div>
+      <div class="menu-card-body">
+        <div class="menu-card-name">Grilled Nile Tilapia</div>
+        <p class="menu-card-desc">Whole tilapia freshly grilled with herbs and lemon — sourced from Lake Victoria, served with chips or matoke.</p>
+        <div class="menu-card-footer">
+          <span class="menu-price">UGX 22,000</span>
+          <span class="menu-badge badge-new">🔥 Must Try</span>
+        </div>
+      </div>
+    </div>
+    <div class="menu-card reveal rd1">
+      <div class="menu-card-img" style="background:linear-gradient(135deg,#7d6608,#d4ac0d)">🥘</div>
+      <div class="menu-card-body">
+        <div class="menu-card-name">Posho &amp; Beans</div>
+        <p class="menu-card-desc">Hearty maize flour posho served with slow-cooked kidney beans in a spiced tomato sauce. Simple, filling, delicious.</p>
+        <div class="menu-card-footer">
+          <span class="menu-price">UGX 8,000</span>
+          <span class="menu-badge badge-veg">🌱 Vegetarian</span>
+        </div>
+      </div>
+    </div>
+    <div class="menu-card reveal rd2">
+      <div class="menu-card-img" style="background:linear-gradient(135deg,#922b21,#e74c3c)">🥩</div>
+      <div class="menu-card-body">
+        <div class="menu-card-name">Nyama Choma</div>
+        <p class="menu-card-desc">Grilled beef or goat cooked over charcoal — smoky, flavourful, and served with kachumbari salad.</p>
+        <div class="menu-card-footer">
+          <span class="menu-price">UGX 20,000</span>
+          <span class="menu-badge badge-pop">⭐ Popular</span>
+        </div>
+      </div>
+    </div>
+    <div class="menu-card reveal rd3">
+      <div class="menu-card-img" style="background:linear-gradient(135deg,#1e8449,#27ae60)">🥗</div>
+      <div class="menu-card-body">
+        <div class="menu-card-name">Rolex</div>
+        <p class="menu-card-desc">Uganda's beloved street classic — eggs and fresh vegetables rolled in a warm chapati. Perfect for breakfast or a light meal.</p>
+        <div class="menu-card-footer">
+          <span class="menu-price">UGX 6,000</span>
+          <span class="menu-badge badge-new">🇺🇬 Local Favourite</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="reviews-section" id="reviews">
+  <div class="reviews-header">
+    <p class="section-eyebrow reveal">What People Say</p>
+    <h2 class="section-title reveal">Loved by Locals &amp; <em>Visitors Alike</em></h2>
+  </div>
+  <div class="rating-display reveal">
+    <div class="rating-num">4.4</div>
+    <div>
+      <div class="rating-stars">⭐⭐⭐⭐⭐</div>
+      <div class="rating-count">Based on TripAdvisor &amp; Google Reviews</div>
+    </div>
+  </div>
+  <div class="reviews-grid">
+    <div class="review-card reveal rd1">
+      <div class="review-stars">⭐⭐⭐⭐⭐</div>
+      <p class="review-text">"My meal was huge, and absolutely delicious. The place to go for good Ugandan food. I will definitely be back — nothing else in Kampala comes close for authentic local cuisine."</p>
+      <div class="review-author">
+        <div class="review-avatar" style="background:#c0392b;">D</div>
+        <div>
+          <div class="review-name">David M.</div>
+          <div class="review-platform">TripAdvisor Review</div>
+        </div>
+      </div>
+    </div>
+    <div class="review-card reveal rd2">
+      <div class="review-stars">⭐⭐⭐⭐⭐</div>
+      <p class="review-text">"Very punctual, excellent services, and very delicious meals with fine drinks. Comfortable location visible to everyone. A truly wonderful experience every single time."</p>
+      <div class="review-author">
+        <div class="review-avatar" style="background:#27ae60;">A</div>
+        <div>
+          <div class="review-name">Amina K.</div>
+          <div class="review-platform">TripAdvisor Review</div>
+        </div>
+      </div>
+    </div>
+    <div class="review-card reveal rd3">
+      <div class="review-stars">⭐⭐⭐⭐⭐</div>
+      <p class="review-text">"2K is a wonderful restaurant with a variety of local dishes. Just 5 mins from the Kampala CBD with ample parking. Excellent customer service. We stopped here on a walking tour — so glad we did!"</p>
+      <div class="review-author">
+        <div class="review-avatar" style="background:#e67e22;">J</div>
+        <div>
+          <div class="review-name">James &amp; Sarah T.</div>
+          <div class="review-platform">TripAdvisor Review</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery-section">
+  <div class="gallery-header">
+    <p class="section-eyebrow reveal">The Experience</p>
+    <h2 class="section-title reveal">Food, Culture &amp; <em>Good Vibes</em></h2>
+  </div>
+  <div class="gallery-grid">
+    <div class="gallery-item reveal">🍖</div>
+    <div class="gallery-item reveal rd1">🐟</div>
+    <div class="gallery-item reveal rd2">🌿</div>
+    <div class="gallery-item reveal rd3">🥘</div>
+    <div class="gallery-item reveal rd1">🍌</div>
+    <div class="gallery-item reveal rd2">🇺🇬</div>
+  </div>
+</section>
+
+<!-- INFO -->
+<section class="info-section" id="visit">
+  <div class="info-card reveal rd1">
+    <div class="info-icon">📍</div>
+    <div class="info-title">Find Us</div>
+    <p class="info-body">
+      <strong>Plot 176, Nankulabye Road</strong><br>
+      Kampala, Uganda<br><br>
+      Just 5 minutes' drive from the Kampala Central Business District, with ample parking available on site.
+    </p>
+  </div>
+  <div class="info-card reveal rd2">
+    <div class="info-icon">🕐</div>
+    <div class="info-title">Opening Hours</div>
+    <p class="info-body">
+      <strong>Monday – Sunday</strong><br>
+      7:00 AM – 8:00 PM<br><br>
+      We're open every day of the year including public holidays. Walk-ins always welcome!
+    </p>
+  </div>
+  <div class="info-card reveal rd3">
+    <div class="info-icon">📞</div>
+    <div class="info-title">Get in Touch</div>
+    <p class="info-body">
+      <strong>Phone:</strong> +256 702 831 480<br>
+      <strong>Email:</strong> ndugwai@gmail.com<br><br>
+      Call ahead for large group bookings or weekend reservations — we fill up fast!
+    </p>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <h2 class="cta-title reveal">Come Hungry. Leave Happy.</h2>
+  <p class="cta-sub reveal">Experience the flavours of Uganda — fresh, generous, and made with love. We can't wait to welcome you.</p>
+  <div class="cta-actions reveal">
+    <a href="tel:+256702831480" class="cta-btn cta-btn-white">📞 Call to Reserve</a>
+    <a href="#menu" class="cta-btn cta-btn-outline">See Full Menu</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div>
+    <div class="footer-logo-wrap">
+      <div class="footer-logo-badge">2K</div>
+      <span class="footer-logo-text">2K Restaurant</span>
+    </div>
+    <p class="footer-tagline">Authentic Ugandan cuisine in the heart of Kampala. Serving locals and visitors since 2009 with love, flavour, and generous portions.</p>
+  </div>
+  <div>
+    <p class="footer-heading">Our Menu</p>
+    <ul class="footer-list">
+      <li>Goat's Luwombo</li>
+      <li>Beef Matoke</li>
+      <li>Grilled Tilapia</li>
+      <li>Nyama Choma</li>
+      <li>Posho &amp; Beans</li>
+      <li>Rolex</li>
+    </ul>
+  </div>
+  <div>
+    <p class="footer-heading">Visit Us</p>
+    <ul class="footer-list">
+      <li>Plot 176 Nankulabye Road, Kampala</li>
+      <li>Mon–Sun: 7 AM – 8 PM</li>
+      <li>+256 702 831 480</li>
+      <li>ndugwai@gmail.com</li>
+    </ul>
+  </div>
+  <div class="footer-bottom">
+    <span>
+      <span class="uganda-flag-inline">
+        <span class="uf" style="background:#000"></span>
+        <span class="uf" style="background:#f1c40f"></span>
+        <span class="uf" style="background:#c0392b"></span>
+      </span>
+      © 2026 2K Restaurant, Kampala, Uganda. All rights reserved.
+    </span>
+    <span>Proudly Ugandan 🇺🇬</span>
+  </div>
+</footer>
+
+<script>
+  // Scroll reveal
+  const els = document.querySelectorAll('.reveal');
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  els.forEach(el => obs.observe(el));
+
+  // Tab switching (visual only)
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    });
+  });
+</script>
+</body>
+</html>
